@@ -1,0 +1,236 @@
+/* Main Container */
+.main-container {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    gap: 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+}
+
+.yoti-logo {
+    width: 75px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-title h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    color: #222222;
+}
+
+.header-title p {
+    font-size: 13px;
+    margin: 6px 0 0;
+    color: #777777;
+}
+
+/* Content */
+.content-container {
+    padding: 20px 24px;
+    min-height: 150px;
+}
+
+/* Table Container */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table */
+.esign-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.esign-table thead {
+    background: #f7f8fa;
+}
+
+.esign-table th {
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555555;
+    border-bottom: 1px solid #e5e5e5;
+    white-space: nowrap;
+}
+
+.esign-table td {
+    padding: 15px 16px;
+    font-size: 13px;
+    color: #444444;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: middle;
+}
+
+.esign-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.request-name {
+    font-weight: 500;
+    color: #222222;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-badge.signed {
+    background: #e6f5ec;
+    color: #23834d;
+}
+
+.status-badge.not-signed {
+    background: #fff3df;
+    color: #b87513;
+}
+
+/* View Details */
+.view-details {
+    color: #1473e6;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.view-details:hover {
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.top-pagination {
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 8px;
+}
+
+.bottom-pagination {
+    border-top: 1px solid #e5e5e5;
+    margin-top: 8px;
+}
+
+.record-info {
+    font-size: 13px;
+    color: #706e6b;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-indicator {
+    font-size: 13px;
+    color: #444444;
+    min-width: 90px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: #777777;
+    gap: 10px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Spinner */
+.spinner-container {
+    position: relative;
+    min-height: 100px;
+}
+
+/* Error Message */
+.error-message {
+    padding: 15px;
+    color: #ba0517;
+    background: #fef1f1;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .yoti-logo {
+        width: 60px;
+    }
+
+    .header-title h1 {
+        font-size: 18px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+    }
+
+    .content-container {
+        padding: 12px;
+    }
+
+    .pagination-container {
+        justify-content: center;
+    }
+
+    .record-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .pagination-controls {
+        justify-content: center;
+    }
+
+    .esign-table th,
+    .esign-table td {
+        padding: 12px;
+    }
+}

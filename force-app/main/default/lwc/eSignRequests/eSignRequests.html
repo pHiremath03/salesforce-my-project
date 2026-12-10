@@ -1,0 +1,227 @@
+<template>
+
+    <div class="main-container">
+
+        <!-- Header -->
+        <div class="header">
+
+            <div class="header-logo">
+                <img
+                    src={yotiLogo}
+                    alt="Yoti Logo"
+                    class="yoti-logo"
+                />
+            </div>
+
+            <div class="header-title">
+                <h1>eSign Requests</h1>
+                <p>Manage and track your signature requests</p>
+            </div>
+
+        </div>
+
+        <div class="content-container">
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="spinner-container">
+                    <lightning-spinner
+                        alternative-text="Loading eSign Requests"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Records -->
+            <template if:true={hasRecords}>
+
+                <!-- TOP PAGINATION -->
+                <template if:true={showPagination}>
+
+                    <div class="pagination-container top-pagination">
+
+                        <div class="record-info">
+                            Showing {startRecord}–{endRecord}
+                            of {totalRecords} records
+                        </div>
+
+                        <div class="pagination-controls">
+
+                            <lightning-button-icon
+                                icon-name="utility:chevronleft"
+                                alternative-text="Previous Page"
+                                title="Previous Page"
+                                onclick={handlePrevious}
+                                disabled={isFirstPage}
+                                variant="border">
+                            </lightning-button-icon>
+
+                            <span class="page-indicator">
+                                Page {currentPage} of {totalPages}
+                            </span>
+
+                            <lightning-button-icon
+                                icon-name="utility:chevronright"
+                                alternative-text="Next Page"
+                                title="Next Page"
+                                onclick={handleNext}
+                                disabled={isLastPage}
+                                variant="border">
+                            </lightning-button-icon>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table class="esign-table">
+
+                        <thead>
+                            <tr>
+                                <th>Request Name</th>
+                                <th>Sent To</th>
+                                <th>Status</th>
+                                <th>Sent On</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <template
+                                for:each={requests}
+                                for:item="request">
+
+                                <tr key={request.Id}>
+
+                                    <!-- Request Name -->
+                                    <td class="request-name">
+                                        {request.Name}
+                                    </td>
+
+                                    <!-- Sent To -->
+                                    <td>
+                                        {request.Sent_To__c}
+                                    </td>
+
+                                    <!-- Status -->
+                                    <td>
+                                        <span class={request.statusClass}>
+                                            {request.statusLabel}
+                                        </span>
+                                    </td>
+
+                                    <!-- Sent Date -->
+                                    <td>
+                                        <lightning-formatted-date-time
+                                            value={request.Sent_On__c}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </td>
+
+                                    <!-- View Details -->
+                                    <td>
+                                        <a
+                                            href="https://www.yoti.com"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="view-details">
+                                            View Details
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            </template>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- BOTTOM PAGINATION -->
+                <template if:true={showPagination}>
+
+                    <div class="pagination-container bottom-pagination">
+
+                        <div class="record-info">
+                            Showing {startRecord}–{endRecord}
+                            of {totalRecords} records
+                        </div>
+
+                        <div class="pagination-controls">
+
+                            <lightning-button-icon
+                                icon-name="utility:chevronleft"
+                                alternative-text="Previous Page"
+                                title="Previous Page"
+                                onclick={handlePrevious}
+                                disabled={isFirstPage}
+                                variant="border">
+                            </lightning-button-icon>
+
+                            <span class="page-indicator">
+                                Page {currentPage} of {totalPages}
+                            </span>
+
+                            <lightning-button-icon
+                                icon-name="utility:chevronright"
+                                alternative-text="Next Page"
+                                title="Next Page"
+                                onclick={handleNext}
+                                disabled={isLastPage}
+                                variant="border">
+                            </lightning-button-icon>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </template>
+
+            <!-- Empty State -->
+            <template if:false={hasRecords}>
+
+                <template if:false={isLoading}>
+
+                    <template if:false={errorMessage}>
+
+                        <div class="empty-state">
+
+                            <lightning-icon
+                                icon-name="utility:search"
+                                size="small"
+                                alternative-text="No records">
+                            </lightning-icon>
+
+                            <p>No eSign requests found.</p>
+
+                        </div>
+
+                    </template>
+
+                </template>
+
+            </template>
+
+        </div>
+
+    </div>
+
+</template>
